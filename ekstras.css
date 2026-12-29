@@ -1,0 +1,49 @@
+.promo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 3rem;
+  position: relative;
+  background: #b8325a;
+  color: #fff;
+  text-align: center;
+}
+.promo-close {
+  position: absolute;
+  right: 1rem;
+}
+.product {
+  position: relative;
+}
+.product .flip {
+  width: 100%;
+}
+.heart {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 8px #6b244733;
+}
+.heart svg {
+  width: 1.4rem;
+  fill: none;
+  stroke: #c9788f;
+  stroke-width: 1.8;
+}
+.heart[aria-pressed="true"] svg {
+  fill: #e8607f;
+  stroke: #e8607f;
+}
+#giftResult {
+  max-width: 36rem;
+  margin-top: 2rem;
+}

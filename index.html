@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tokocan | Pernak-pernik cantik</title>
+    <link rel="icon" href="logo.svg" />
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              blush: "#FFE3E8",
+              rose: "#E8607F",
+              berry: "#B8325A",
+              plum: "#6B2447",
+            },
+            fontFamily: { sans: ["Fredoka", "sans-serif"] },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="extras.css" />
+  </head>
+  <body class="bg-blush font-sans text-plum">
+    <header id="top" class="bg-blush">
+      <nav
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-5 py-3"
+      >
+        <a href="#" class="flex items-center gap-2 text-2xl font-semibold"
+          ><img src="logo.svg" alt="" class="h-10" />tokocan</a
+        >
+        <button
+          id="menuButton"
+          class="text-3xl md:hidden"
+          aria-label="Buka menu"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          ☰
+        </button>
+        <div
+          id="menu"
+          class="hidden w-full flex-col gap-4 py-4 md:flex md:w-auto md:flex-row md:items-center md:gap-7 md:py-0"
+        >
+          <a href="#solusi">Solusi</a><a href="#katalog">Katalog</a
+          ><a href="#keunggulan">Keunggulan</a><a href="#cara">Cara order</a
+          ><a href="#kado">Kado</a><a href="#testi">Testimoni</a
+          ><a href="#faq">FAQ</a>
+          <a data-shop class="btn bg-plum text-center text-white">Ke Shopee</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section
+        class="mx-auto grid max-w-6xl items-center gap-6 overflow-hidden px-5 py-10 md:grid-cols-2 md:py-16"
+      >
+        <div class="text-center md:text-left">
+          <h1
+            class="text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl"
+          >
+            Pernak-pernik cantik, gemasnya sampai 3D
+          </h1>
+          <p class="mt-4 text-lg">
+            Scrunchie, jepit rambut, cermin mini, pouch, tumbler, dan tempat
+            tisu cantik dalam satu toko.
+          </p>
+          <div
+            class="mt-8 flex flex-wrap justify-center gap-4 md:justify-start"
+          >
+            <a data-shop class="btn bg-berry text-white">Belanja di Shopee</a>
+            <a href="#cara" class="btn bg-white">Lihat cara order</a>
+          </div>
+        </div>
+        <div>
+          <div id="stage" aria-hidden="true">
+            <div id="scene">
+              <div id="mascot"></div>
+              <div class="ring">
+                <span style="--i: 0"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C8 2 5 6 12 7c7-1 4-5 0 0"
+                    /></svg></span
+                ><span style="--i: 1"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="9" r="6" />
+                    <path d="M12 15v6M9 21h6" /></svg></span
+                ><span style="--i: 2"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M5 8h14l1 12H4zM9 10V7a3 3 0 0 1 6 0v3"
+                    /></svg></span
+                ><span style="--i: 3"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 7h10l-1.5 14h-7zM6 7h12M12 7l2-4" /></svg></span
+                ><span style="--i: 4"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 11h16v9H4zM8 11l2-7 3 3 3-2v6" /></svg></span
+                ><span style="--i: 5"
+                  ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8" />
+                    <circle cx="12" cy="12" r="3" /></svg
+                ></span>
+              </div>
+            </div>
+          </div>
+          <p class="text-center">
+            <button type="button" class="shake-button btn bg-white">
+              Kocok toples
+            </button>
+          </p>
+        </div>
+      </section>
+
+      <section id="solusi" class="bg-white px-5 py-16">
+        <h2 class="title">Pernah begini?</h2>
+        <div class="grid3">
+          <article class="card tilt">
+            <span
+              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" />
+                <circle cx="12" cy="12" r="3" /></svg
+            ></span>
+            <h3>Ikat rambut hilang terus</h3>
+            <p>Stok scrunchie dan jepit, satu di tas, satu di meja.</p>
+          </article>
+          <article class="card tilt">
+            <span
+              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 8h14l1 12H4zM9 10V7a3 3 0 0 1 6 0v3" /></svg
+            ></span>
+            <h3>Isi tas berantakan</h3>
+            <p>Mini pouch dan tempat tisu bikin semuanya rapi.</p>
+          </article>
+          <article class="card tilt">
+            <span
+              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C8 2 5 6 12 7c7-1 4-5 0 0"
+                /></svg
+            ></span>
+            <h3>Bingung cari kado</h3>
+            <p>Cute bag set dan gelas cantik siap jadi hadiah.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="katalog" class="bg-white px-5 py-16">
+        <h2 class="title">Katalog gemas</h2>
+        <div
+          id="filters"
+          class="mb-8 flex flex-wrap justify-center gap-2"
+        ></div>
+        <div
+          id="products"
+          class="mx-auto grid max-w-6xl grid-cols-2 gap-5 lg:grid-cols-4"
+        ></div>
+        <p id="emptyFavorite" class="text-center" hidden>
+          Belum ada favorit. Ketuk ikon hati dulu, ya.
+        </p>
+        <p class="mt-8 text-center">
+          <a data-shop class="btn bg-berry text-white">Lihat harga di Shopee</a>
+        </p>
+      </section>
+
+      <section id="keunggulan" class="px-5 py-16">
+        <h2 class="title">Kenapa Tokocan</h2>
+        <div class="grid3">
+          <article class="card tilt">
+            <span
+              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" /></svg
+            ></span>
+            <h3>Lucu dan kekinian</h3>
+            <p>Koleksi untuk gaya sehari-hari.</p>
+          </article>
+          <article class="card tilt">
+            <span
+              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9" /></svg
+            ></span>
+            <h3>Serba ada</h3>
+            <p>Dari aksesori sampai tumbler.</p>
+          </article>
+          <article class="card tilt">
+            <span
+              ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 5h16v11H10l-5 4v-4H4zM8 10h8" /></svg
+            ></span>
+            <h3>Bisa tanya dulu</h3>
+            <p>Cek stok dan warna lewat chat.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="cara" class="bg-plum px-5 py-16 text-white">
+        <h2 class="title">Cara order</h2>
+        <ol
+          class="mx-auto grid max-w-6xl list-inside list-decimal gap-6 text-lg sm:grid-cols-2 lg:grid-cols-4"
+        >
+          <li>Pilih produk dan varian</li>
+          <li>Checkout di Shopee</li>
+          <li>Sambut paket gemasmu, buka pelan-pelan ya</li>
+          <li>Nikmati, lalu beri ulasan</li>
+        </ol>
+      </section>
+
+      <section id="kado" class="px-5 py-16 text-center">
+        <h2 class="title">Pemilih kado</h2>
+        <p class="mb-3 font-medium">Untuk siapa?</p>
+        <div
+          id="giftPerson"
+          class="mb-6 flex flex-wrap justify-center gap-2 [&_.chip:not(.active)]:bg-white"
+        ></div>
+        <p class="mb-3 font-medium">Sukanya apa?</p>
+        <div
+          id="giftHobby"
+          class="flex flex-wrap justify-center gap-2 [&_.chip:not(.active)]:bg-white"
+        ></div>
+        <div id="giftResult" class="grid3" aria-live="polite"></div>
+      </section>
+
+      <section id="testi" class="bg-white px-5 py-16">
+        <h2 class="title">Testimoni</h2>
+        <div class="grid3">
+          <blockquote class="card tilt">
+            <div class="stars">★★★★★</div>
+            <p>“Scrunchie-nya lembut dan warnanya manis.”</p>
+            <b>Meidi</b><small class="block opacity-70">contoh ulasan</small>
+          </blockquote>
+          <blockquote class="card tilt">
+            <div class="stars">★★★★★</div>
+            <p>“Tumbler-nya lucu, enak dibawa kerja.”</p>
+            <b>Sandy</b><small class="block opacity-70">contoh ulasan</small>
+          </blockquote>
+          <blockquote class="card tilt">
+            <div class="stars">★★★★★</div>
+            <p>“Pouch-nya mungil, muat banyak barang.”</p>
+            <b>Igna</b><small class="block opacity-70">contoh ulasan</small>
+          </blockquote>
+          <blockquote class="card tilt">
+            <div class="stars">★★★★★</div>
+            <p>“Jepit rambutnya gemas, cocok dipakai harian.”</p>
+            <b>Najmi</b><small class="block opacity-70">contoh ulasan</small>
+          </blockquote>
+          <blockquote class="card tilt">
+            <div class="stars">★★★★★</div>
+            <p>“Gelasnya cantik, pas buat kado.”</p>
+            <b>Ilham</b><small class="block opacity-70">contoh ulasan</small>
+          </blockquote>
+        </div>
+        <ul class="mt-10 flex flex-wrap justify-center gap-6 font-medium">
+          <li>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3" />
+            </svg>
+            Bayar lewat Shopee
+          </li>
+          <li>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7h12v10H3zM15 11l6-3v8l-6-3" />
+            </svg>
+            Klaim dengan video unboxing
+          </li>
+          <li>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v11H10l-5 4v-4H4zM8 10h8" />
+            </svg>
+            Chat 09.00–20.00
+          </li>
+        </ul>
+      </section>
+
+      <section id="faq" class="px-5 py-16">
+        <div class="mx-auto max-w-3xl space-y-3">
+          <h2 class="title">Sering ditanyakan</h2>
+          <details>
+            <summary>Kapan pesanan dikirim?</summary>
+            <p>Order sebelum 14.00 dikirim hari itu (Senin–Sabtu).</p>
+          </details>
+          <details>
+            <summary>Bagaimana cara klaim?</summary>
+            <p>
+              Chat maksimal 1x24 jam setelah paket diterima, sertakan video
+              unboxing utuh.
+            </p>
+          </details>
+          <details>
+            <summary>Bisa pilih warna?</summary>
+            <p>
+              Bisa, pilih di kolom varian. Warna bisa sedikit beda karena
+              pencahayaan.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="px-5 py-20 text-center">
+        <img src="logo.svg" alt="Logo Tokocan" class="bob mx-auto mb-4 h-32" />
+        <h2 class="title">Sudah nemu yang gemas?</h2>
+        <a data-shop class="btn bg-berry text-lg text-white"
+          >Belanja sekarang</a
+        >
+      </section>
+    </main>
+    <dialog id="prize" aria-labelledby="prizeName">
+      <p class="font-medium">Toples memilih untukmu</p>
+      <img id="prizeImage" alt="" class="my-3 w-full rounded-2xl" />
+      <h2 id="prizeName" class="text-2xl font-semibold"></h2>
+      <p id="prizeInfo" class="mb-5"></p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button type="button" class="shake-button btn bg-blush">
+          Kocok lagi
+        </button>
+        <a data-shop class="btn bg-berry text-white">Lihat di Shopee</a>
+      </div>
+      <button type="button" id="closePrize" class="mt-4 underline">
+        Tutup
+      </button>
+    </dialog>
+    <footer class="bg-plum py-6 text-center text-white">
+      © <span id="year"></span> Tokocan
+    </footer>
+    <button
+      id="sideButton"
+      class="fab left"
+      aria-label="Buka menu samping"
+      aria-expanded="false"
+      aria-controls="side"
+    >
+      ☰
+    </button>
+    <nav id="side" aria-label="Menu samping">
+      <a href="#solusi">Solusi</a><a href="#katalog">Katalog</a
+      ><a href="#keunggulan">Keunggulan</a><a href="#cara">Cara order</a
+      ><a href="#kado">Kado</a><a href="#testi">Testimoni</a
+      ><a href="#faq">FAQ</a><a data-shop>Ke Shopee</a>
+    </nav>
+    <a id="toTop" class="fab right" href="#top" aria-label="Kembali ke atas"
+      >↑</a
+    >
+    <script src="features.js"></script>
+    <script src="script.js"></script>
+    <script src="extras.js"></script>
+  </body>
+</html>
