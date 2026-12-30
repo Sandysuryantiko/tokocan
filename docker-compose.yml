@@ -1,0 +1,8 @@
+services:
+  tokocan:
+    build: .
+    image: tokocan:latest
+    container_name: tokocan
+    ports:
+      - "8088:80"
+    restart: unless-stopped
