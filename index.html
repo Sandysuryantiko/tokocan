@@ -26,7 +26,6 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="extras.css" />
   </head>
   <body class="bg-blush font-sans text-plum">
     <header id="top" class="bg-blush">
@@ -50,9 +49,10 @@
           class="hidden w-full flex-col gap-4 py-4 md:flex md:w-auto md:flex-row md:items-center md:gap-7 md:py-0"
         >
           <a href="#solusi">Solusi</a><a href="#katalog">Katalog</a
-          ><a href="#keunggulan">Keunggulan</a><a href="#cara">Cara order</a
-          ><a href="#kado">Kado</a><a href="#testi">Testimoni</a
-          ><a href="#faq">FAQ</a>
+          ><a href="#game">Game</a><a href="#keunggulan">Keunggulan</a
+          ><a href="#cara">Cara order</a><a href="#kado">Kado</a
+          ><a href="#testi">Testimoni</a><a href="#faq">FAQ</a>
+          <button type="button" class="lang-toggle btn bg-white">EN</button>
           <a data-shop class="btn bg-plum text-center text-white">Ke Shopee</a>
         </div>
       </nav>
@@ -159,6 +159,17 @@
           id="filters"
           class="mb-8 flex flex-wrap justify-center gap-2"
         ></div>
+        <p class="mb-6 text-center">
+          <select
+            id="sort"
+            aria-label="Urutkan produk"
+            class="rounded-full bg-blush px-4 py-2"
+          >
+            <option value="default">Urutan unggulan</option>
+            <option value="az">Nama A–Z</option>
+            <option value="za">Nama Z–A</option>
+          </select>
+        </p>
         <div
           id="products"
           class="mx-auto grid max-w-6xl grid-cols-2 gap-5 lg:grid-cols-4"
@@ -169,6 +180,31 @@
         <p class="mt-8 text-center">
           <a data-shop class="btn bg-berry text-white">Lihat harga di Shopee</a>
         </p>
+      </section>
+
+      <section id="game" class="px-5 py-16 text-center">
+        <h2 class="title">Tangkap Gemas</h2>
+        <p class="-mt-5 mb-6">
+          Geser toples untuk menangkap barang lucu. Waktumu 30 detik!
+        </p>
+        <p class="-mt-4 mb-4"></p>
+        <p class="mb-4 flex flex-wrap justify-center gap-6 font-semibold">
+          <span><span>Level</span>: <span id="level">1</span></span>
+          <span><span>Skor</span>: <span id="score">0</span></span>
+          <span><span>Waktu</span>: <span id="time">30</span></span>
+          <span><span>Terbaik</span>: <span id="best">0</span></span>
+        </p>
+        <div
+          id="arena"
+          tabindex="0"
+          aria-label="Area permainan, gunakan panah kiri dan kanan"
+        >
+          <div id="player"></div>
+          <button type="button" id="startGame" class="btn bg-berry text-white">
+            Mulai main
+          </button>
+        </div>
+        <div id="voucher" class="mt-6" aria-live="polite"></div>
       </section>
 
       <section id="keunggulan" class="px-5 py-16">
@@ -340,15 +376,18 @@
     </button>
     <nav id="side" aria-label="Menu samping">
       <a href="#solusi">Solusi</a><a href="#katalog">Katalog</a
-      ><a href="#keunggulan">Keunggulan</a><a href="#cara">Cara order</a
-      ><a href="#kado">Kado</a><a href="#testi">Testimoni</a
-      ><a href="#faq">FAQ</a><a data-shop>Ke Shopee</a>
+      ><a href="#game">Game</a><a href="#keunggulan">Keunggulan</a
+      ><a href="#cara">Cara order</a><a href="#kado">Kado</a
+      ><a href="#testi">Testimoni</a><a href="#faq">FAQ</a
+      ><a data-shop>Ke Shopee</a
+      ><button type="button" class="lang-toggle text-left font-semibold">
+        EN
+      </button>
     </nav>
     <a id="toTop" class="fab right" href="#top" aria-label="Kembali ke atas"
       >↑</a
     >
     <script src="features.js"></script>
     <script src="script.js"></script>
-    <script src="extras.js"></script>
   </body>
 </html>

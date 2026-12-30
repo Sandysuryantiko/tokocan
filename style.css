@@ -359,3 +359,203 @@ footer {
 .photo {
   object-fit: contain;
 }
+
+.promo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 3rem;
+  position: relative;
+  background: #b8325a;
+  color: #fff;
+  text-align: center;
+}
+.promo-close {
+  position: absolute;
+  right: 1rem;
+}
+.product {
+  position: relative;
+}
+.product .flip {
+  width: 100%;
+}
+.heart {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 8px #6b244733;
+}
+.heart svg {
+  width: 1.4rem;
+  fill: none;
+  stroke: #c9788f;
+  stroke-width: 1.8;
+}
+.heart[aria-pressed="true"] svg {
+  fill: #e8607f;
+  stroke: #e8607f;
+}
+#giftResult {
+  max-width: 36rem;
+  margin-top: 2rem;
+}
+
+/* Mini game */
+#arena {
+  position: relative;
+  max-width: 40rem;
+  height: 26rem;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 2rem;
+  background: linear-gradient(#fff5f7, #ffe3e8);
+  box-shadow: 0 10px 0 #f4b6c4;
+  perspective: 700px;
+  touch-action: none;
+  user-select: none;
+}
+#arena::after {
+  content: "";
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 0;
+  height: 30%;
+  background: repeating-linear-gradient(
+    90deg,
+    #f4b6c455 0 2.5rem,
+    transparent 2.5rem 5rem
+  );
+  transform: rotateX(60deg);
+  transform-origin: bottom;
+}
+#player {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 4%;
+  width: 6rem;
+  height: 7rem;
+  margin-left: -3rem;
+  transform-style: preserve-3d;
+  transform: rotateX(-6deg) rotateY(var(--turn, 0deg));
+  transition: transform 0.2s;
+}
+#player svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.drop {
+  position: absolute;
+  z-index: 1;
+  width: 4rem;
+  margin-left: -2rem;
+  border-radius: 1rem;
+  box-shadow: 0 6px 14px #6b244733;
+  pointer-events: none;
+  animation: tumble 1.6s linear infinite;
+}
+.plus {
+  position: absolute;
+  z-index: 3;
+  bottom: 30%;
+  font-size: 1.75rem;
+  color: #b8325a;
+  animation: rise 0.7s ease-out forwards;
+}
+#startGame {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 40%;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+#startGame[hidden] {
+  display: none;
+}
+@keyframes tumble {
+  from {
+    transform: perspective(300px) rotateY(0);
+  }
+  to {
+    transform: perspective(300px) rotateY(360deg);
+  }
+}
+@keyframes rise {
+  to {
+    transform: translateY(-3rem);
+    opacity: 0;
+  }
+}
+
+.voucher {
+  max-width: 22rem;
+  margin: auto;
+  padding: 1.5rem;
+  border: 3px dashed #e8607f;
+  border-radius: 1.5rem;
+  background: #fff;
+}
+.voucher .code {
+  margin: 0.75rem 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  user-select: all;
+}
+
+/* Hadiah dan voucher */
+.gift {
+  position: relative;
+  width: 8rem;
+  height: 8rem;
+  animation: bob 1.4s ease-in-out infinite;
+}
+.gift span {
+  position: absolute;
+  background: linear-gradient(90deg, #e8607f 40%, #e3b56b 40% 60%, #e8607f 60%);
+  box-shadow: inset 0 -8px #6b244722;
+}
+.gift .box {
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0;
+  height: 5rem;
+  border-radius: 0.5rem 0.5rem 1rem 1rem;
+}
+.gift .lid {
+  left: 0;
+  right: 0;
+  top: 1.5rem;
+  height: 1.75rem;
+  z-index: 1;
+  border-radius: 0.5rem;
+  transition:
+    transform 0.6s,
+    opacity 0.6s;
+}
+.gift.open {
+  animation: shake 0.2s linear 3;
+}
+.gift.open .lid {
+  transform: translateY(-5rem) rotate(-35deg);
+  opacity: 0;
+  transition-delay: 0.5s;
+}
+.voucher {
+  animation: popup 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+  box-shadow: 0 12px 30px #6b244733;
+}
