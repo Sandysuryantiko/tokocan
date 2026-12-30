@@ -1,3 +1,15 @@
+// ============ VOUCHER: EDIT DI SINI ============
+// Isi code dengan kode ASLI dari Shopee Seller Centre, lalu unggah ulang.
+// Selama kosong, situs online menampilkan Tiket Emas "voucher segera hadir".
+// Di localhost, tampilan voucher bisa dipratinjau dengan kode uji.
+const VOUCHERS = [
+  { min: 30, label: "Diskon 10%", code: "" }, // contoh isi: code: 'KODEKAMU10'
+  { min: 20, label: "Diskon 5%", code: "" },
+];
+// Kalau label diganti, tambahkan terjemahannya di bagian EN.
+// ===============================================
+const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+
 const BODY =
   '<rect x="60" y="110" width="240" height="220" rx="70" fill="#6B2447"/><rect x="85" y="92" width="190" height="42" rx="21" fill="#E8607F"/><path fill="#E8607F" d="M180 72C140 10 80 20 92 66C100 100 150 92 180 72ZM180 72C220 10 280 20 268 66C260 100 210 92 180 72Z"/><circle cx="180" cy="74" r="22" fill="#C83E65"/>';
 const FACE =
@@ -388,11 +400,6 @@ const LEVELS = [
   { speed: 80, gap: 0.45 },
 ];
 const JAR_SPEED = 95; // batas gerak toples (% lebar arena per detik)
-// ===== Voucher: isi code dengan kode ASLI dari Shopee Seller Centre =====
-const VOUCHERS = [
-  { min: 30, label: "Gratis ongkir", code: "" },
-  { min: 20, label: "Diskon 5%", code: "" },
-];
 const levelText = document.getElementById("level");
 const voucherBox = document.getElementById("voucher");
 const game = {
@@ -496,10 +503,6 @@ function endGame() {
   startButton.hidden = false;
 }
 
-// Di komputer sendiri (localhost) voucher tanpa kode tetap tampil untuk uji coba.
-// Di situs online, hanya voucher berkode asli yang bisa didapat.
-const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
-
 function celebrate() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const colors = ["#E8607F", "#f4b6c4", "#e3b56b", "#c9a7eb", "#8fd3c8"];
@@ -547,21 +550,39 @@ function ticket(voucher) {
   return card;
 }
 
+// Selama belum ada kode asli: Tiket Emas sebagai ajakan follow toko
+function goldenTicket() {
+  const card = element("div", "voucher golden");
+  const follow = element(
+    "a",
+    "btn bg-berry text-white",
+    "Follow toko di Shopee",
+  );
+  Object.assign(follow, { href: SHOP_URL, target: "_blank", rel: "noopener" });
+  follow.addEventListener("click", () => setTimeout(resetGame, 300));
+  card.append(
+    element("p", "font-semibold", "Kamu juara tangkap gemas!"),
+    element("h3", "my-2 text-3xl font-semibold", "Tiket Emas Tokocan"),
+    element("p", "code", "SEGERA HADIR"),
+    element(
+      "p",
+      "mb-4",
+      "Voucher sedang disiapkan. Follow toko supaya tidak ketinggalan.",
+    ),
+    follow,
+  );
+  return card;
+}
+
 function showVoucher(score) {
-  const earned = VOUCHERS.find((v) => score >= v.min);
-  const voucher = VOUCHERS.find((v) => score >= v.min && (v.code || IS_LOCAL));
-  if (!voucher) {
+  if (score < 20) {
     voucherBox.replaceChildren(
-      element(
-        "p",
-        "",
-        earned
-          ? "Voucher belum tersedia. Nantikan, ya!"
-          : "Belum dapat voucher. Kumpulkan minimal 20 skor, yuk!",
-      ),
+      element("p", "", "Kumpulkan minimal 20 skor untuk membuka hadiah, yuk!"),
     );
     return;
   }
+  // Voucher hanya tampil bila kodenya asli
+  const voucher = VOUCHERS.find((v) => score >= v.min && (v.code || IS_LOCAL));
   const gift = element("button", "gift");
   gift.type = "button";
   gift.innerHTML = '<span class="lid"></span><span class="box"></span>';
@@ -571,7 +592,7 @@ function showVoucher(score) {
     gift.classList.add("open");
     setTimeout(() => {
       if (!gift.isConnected) return; // pemain sudah mulai game baru
-      voucherBox.replaceChildren(ticket(voucher));
+      voucherBox.replaceChildren(voucher ? ticket(voucher) : goldenTicket());
       celebrate();
     }, 900);
   });
@@ -630,6 +651,17 @@ Object.assign(EN, {
   "Syarat dan masa berlaku mengikuti voucher di Shopee.":
     "Terms and validity follow the Shopee voucher.",
   "Klaim voucher": "Claim voucher",
+  "Diskon 10%": "10% off",
+  "Follow toko di Shopee": "Follow our Shopee shop",
+  "Tiket Emas Tokocan": "Tokocan Golden Ticket",
+  "SEGERA HADIR": "COMING SOON",
+  "Voucher sedang disiapkan. Follow toko supaya tidak ketinggalan.":
+    "Vouchers are on the way. Follow the shop so you don’t miss out.",
+  "Skor 20: buka hadiah kejutan!": "Score 20 to open a surprise gift!",
+  "Kumpulkan minimal 20 skor untuk membuka hadiah, yuk!":
+    "Score at least 20 to open the gift!",
+  "Kamu juara tangkap gemas!": "You are a cutie-catching champ!",
+  "Pilihan gemas untukmu": "A cute pick for you",
   "Ketuk hadiah untuk membuka": "Tap the gift to open it",
   "Voucher belum tersedia. Nantikan, ya!":
     "Vouchers are not available yet. Stay tuned!",

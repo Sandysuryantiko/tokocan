@@ -559,3 +559,27 @@ footer {
   animation: popup 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
   box-shadow: 0 12px 30px #6b244733;
 }
+
+/* Tiket Emas berkilau */
+.voucher.golden {
+  border-color: #c9932f;
+  background: linear-gradient(
+    110deg,
+    #fff3cf 30%,
+    #fffdf4 45%,
+    #f7d98b 60%,
+    #fff3cf 75%
+  );
+  background-size: 250% 100%;
+  animation:
+    popup 0.5s cubic-bezier(0.2, 1.6, 0.4, 1),
+    shine 2.5s linear infinite;
+}
+@keyframes shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
